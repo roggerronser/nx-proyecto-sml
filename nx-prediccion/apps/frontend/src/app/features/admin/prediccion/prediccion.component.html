@@ -1,0 +1,29 @@
+<div class="prediccion-container">
+    <h2>🔍 Predicción de diagnóstico</h2>
+  
+    <mat-form-field appearance="fill">
+      <mat-label>Seleccione los síntomas</mat-label>
+      <mat-select multiple [(ngModel)]="seleccionados">
+        <mat-option *ngFor="let s of sintomas" [value]="s.id_sintoma">
+          {{ s.sintoma }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+  
+    <button mat-raised-button color="primary" (click)="predecir()">
+      Predecir enfermedad
+    </button>
+  
+    <div *ngIf="resultadoPrincipal" class="resultado">
+      <h3>Resultado más probable:</h3>
+      <p class="principal">{{ resultadoPrincipal }}</p>
+  
+      <h4>Otros posibles diagnósticos:</h4>
+      <ul>
+        <li *ngFor="let alt of alternativos">
+          {{ alt.diagnostico }} ({{ alt.probabilidad * 100 | number: '1.0-2' }}%)
+        </li>
+      </ul>
+    </div>
+  </div>
+  
