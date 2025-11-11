@@ -10,7 +10,7 @@ export interface Vacuna {
   aplicacion_vacuna: string;
   fecha_vacuna: Date;
   proxima_vacuna: Date;
-  estado_vacuna: number; // 0 pendiente, 1 aplicada, 3 vencida
+  estado_vacuna: number; 
   id_tipo_vacuna: number[];
   id_paciente: number;
 }

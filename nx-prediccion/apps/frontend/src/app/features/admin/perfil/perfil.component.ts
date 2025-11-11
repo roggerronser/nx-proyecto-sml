@@ -2,6 +2,7 @@ import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ReactiveFormsModule, FormGroup, FormBuilder, Validators } from '@angular/forms';
 import { Admin, AdminService } from '../../../core/services/admin.service';
+import { AuthService } from '../../../core/services/auth.service';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatCardModule } from '@angular/material/card';
 import { MatInputModule } from '@angular/material/input';
@@ -9,6 +10,7 @@ import { MatButtonModule } from '@angular/material/button';
 
 @Component({
   selector: 'app-perfil',
+  standalone: true,
   imports: [
     CommonModule,
     ReactiveFormsModule,
@@ -25,11 +27,24 @@ export class PerfilComponent {
   perfilForm!: FormGroup;
   admin!: Admin;
 
-  constructor(private fb: FormBuilder, private adminService: AdminService) {}
+  constructor(
+    private fb: FormBuilder,
+    private adminService: AdminService,
+    private authService: AuthService
+  ) {}
 
   ngOnInit(): void {
-    this.admin = this.adminService.getAdmin();
+    // ✅ Obtener el admin logueado desde AuthService
+    const current = this.authService.getCurrentAdmin();
 
+    if (!current) {
+      alert('No hay administrador logueado');
+      return;
+    }
+
+    this.admin = current;
+
+    // ✅ Inicializar formulario con los datos del admin actual
     this.perfilForm = this.fb.group({
       nombre: [this.admin.nombre, Validators.required],
       apellido: [this.admin.apellido, Validators.required],
@@ -62,11 +77,19 @@ export class PerfilComponent {
         return;
       }
 
-      // actualizar admin con la nueva contraseña
-      this.adminService.updateAdmin({
+      // ✅ Actualizar datos del admin logueado
+      this.adminService.updateAdmin(this.admin.id_admin, {
         ...rest,
         password: newPassword,
       });
+
+      // ✅ Actualizar también en localStorage
+      const updatedAdmin = {
+        ...this.admin,
+        ...rest,
+        password: newPassword,
+      };
+      localStorage.setItem('admin', JSON.stringify(updatedAdmin));
 
       alert('Datos actualizados correctamente');
     }

@@ -6,7 +6,6 @@ export interface Examen {
   tipo_examen: string;
   diagnt_presuntivo: string;
   id_consulta: number;
-  id_pdf?:number;
 }
 
 @Injectable({ providedIn: 'root' })

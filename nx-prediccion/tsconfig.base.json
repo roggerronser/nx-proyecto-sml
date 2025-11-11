@@ -15,7 +15,8 @@
     "skipDefaultLibCheck": true,
     "baseUrl": ".",
     "paths": {
-      "@nx-prediccion/shared-material": ["shared-material/src/index.ts"]
+      "@nx-prediccion/shared-material": ["shared-material/src/index.ts"],
+      "@nx-prediccion/shared-utils": ["shared-utils/src/index.ts"]
     }
   },
   "exclude": ["node_modules", "tmp"]
